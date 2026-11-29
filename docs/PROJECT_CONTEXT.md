@@ -1,6 +1,6 @@
 # Teknik proje bağlamı
 
-İnceleme: 2026-10-27. Yetkili kaynak [index.html](../index.html). Belge kodun yerine geçmez; değişken satır numaraları yerine aşağıdaki sembolleri ara.
+İnceleme: 2026-10-27; kayıt güvenliği/font/test haritası güncellemesi: 2026-11-27. Yetkili kaynak [index.html](../index.html). Belge kodun yerine geçmez; değişken satır numaraları yerine aşağıdaki sembolleri ara.
 
 ## Yeni sohbette hızlı devam
 
@@ -11,6 +11,7 @@
 | Dosya | Rol |
 |---|---|
 | index.html | Inline CSS ve tek inline script; harici JS yok. Çizim, oyun ve kayıt birlikte. |
+| [assets/fonts/](../assets/fonts/) | Yerel WOFF2 dosyaları, `fonts.css`, aile başına OFL lisansı ve kaynak/SHA-256 manifesti. |
 | [bang-shell.js](../bang-shell.js) | HTML'deki giriş/menü kodunun düzenlenebilir eşi. Ayrı script olarak yüklenmez; yalnız bunu değiştirmek oyunu değiştirmez. |
 | [bang-i18n.js](../bang-i18n.js) | HTML başındaki merkezi dil sözlüğünün eşi; ayrı yüklenmez. Yetkili HTML ile aynı tutulur. |
 | `build-bang-match.cjs` | İlk v29 ayrıştırması; güncel derleyici değildir. Yeniden çalıştırmak eski oyun davranışını geri getirebilir. |
@@ -21,9 +22,26 @@
 
 Akış `requestAnimationFrame(loop) → upd(dt) → draw()`. `rs()` CSS boyutu ve cihaz piksel yoğunluğuna göre canvas'ı boyutlandırır. Pointer olayları fare/dokunmayı, wheel ve sürükleme seviye listesini yönetir.
 
-`bangIntroVideo`, HTML içine data URI olarak gömülü, sessiz ve playsinline 3 saniyelik MP4 oynatır. `playBangIntro()` oynatmayı başlatır; `finishBangIntro()` yalnız gerçek `ended` durumunda menüye geçer. Dokunma atlamaz; sekme gizlenince video durur, geri gelince devam eder. Ayrı medya dosyası gerekmez.
+`bangIntroVideo`, HTML içine data URI olarak gömülü, sessiz ve playsinline 3 saniyelik MP4 oynatır. `playBangIntro()` oynatmayı başlatır; `finishBangIntro()` normal akışta yalnız gerçek `ended` durumunda menüye geçer; görünür sayfada oynatma reddi/istisnası veya medya hatası oluşursa `failBangIntro()` güvenli biçimde menüyü açar. Dokunma atlamaz; sekme gizlenince video durur, geri gelince devam eder. Ayrı medya dosyası gerekmez. `bangLandscapeTouch` dokunmatik yatay görünümde giriş/oyun döngüsünü durdurur ve dikey tutma uyarısını gösterir; `syncBangOrientation()` dikeye dönüşte devam eder. Geniş masaüstünde canvas dikey oranda ortalanır.
 
 `st` temel ekran akışını taşır: `intro → menu → levels/sp → spwin/lose`. `activeBoosterReward` seviye sonu ödül gösteriminde geçişi bekletir; `earnedBoosterKinds` yalnız geçici gösterim kuyruğudur. `paused` duraklatma, `activeBoosterInfo` açıklama sırasında güncellemeyi durdurur. `mode=2` aktif oyundur. HTML'de kalan klasik fonksiyonlar/durum dalları kullanıcıya açık ikinci mod anlamına gelmez; ilgisiz görevde temizleme.
+
+## Yerel fontlar
+
+`index.html`, göreli `assets/fonts/fonts.css` bağlantısıyla yerel `@font-face` tanımlarını yükler. Google Fonts CSS/CDN bağlantısı kaldırılmıştır; Adobe Fonts, `@import` veya ek bir font bağımlılığı yoktur. Canvas'ın mevcut `document.fonts.load()` çağrıları bu yerel tanımları kullanır. Sistem fontları, fallback sırası, font ölçüleri ve çizim kodu korunur.
+
+| Aile | CSS ağırlığı / stil | WOFF2 dosyaları (`assets/fonts/`) | Lisans |
+|---|---|---|---|
+| Caveat Brush | 400 / normal | `caveat-brush-400-latin{,-ext}.woff2` | [OFL](../assets/fonts/caveat-brush-OFL.txt) |
+| Kaushan Script | 400 / normal | `kaushan-script-400-latin{,-ext}.woff2` | [OFL](../assets/fonts/kaushan-script-OFL.txt) |
+| Caveat | 500 / normal | `caveat-500-latin{,-ext}.woff2` | [OFL](../assets/fonts/caveat-OFL.txt) |
+| Fredoka | 600 ve 700 / normal | `fredoka-600-700-latin{,-ext}.woff2` | [OFL](../assets/fonts/fredoka-OFL.txt) |
+
+Dört aile SIL Open Font License 1.1 ile dağıtılır; telif ve lisans metinleri dosyalarla birlikte tutulmalıdır. Dosyalar 2026-11-09 tarihinde mevcut Google Fonts sorgusunun WOFF2 yanıtından değiştirilmeden alınmıştır. [sources.json](../assets/fonts/sources.json) her dosyanın resmi kaynak URL'sini ve SHA-256 özetini kaydeder; bu URL'ler çalışma anında yüklenmez. Fredoka'nın iki ağırlığı aynı değişken font dosyalarını paylaşır; ayrı kopya indirilmez. Yalnız Türkçe/İngilizce için Latin ve Latin Extended alt kümeleri bulunur; toplam sekiz WOFF2 dosyası 211.852 bayttır. `unicode-range` ve `font-display: swap` korunur.
+
+Canvas bazı yerlerde Caveat için 400, logo için Fredoka 900 ister; önceki CSS de yalnız Caveat 500 ve Fredoka 600/700 sunuyordu. Tarayıcının mevcut ağırlık eşleştirmesi değiştirilmez. Dağıtılan Fredoka'da `ĞİŞğş` glifleri yoktur; Latin “BANG MATCH” logosunu etkilemez, gerektiğinde mevcut fallback devreye girer. Diğer üç ailede Türkçe/İngilizce test karakterleri özel fonttan çizilir.
+
+Yerel `file://` kullanımında `index.html` ve `assets/fonts/` birlikte tutulur; boş önbellekle çevrimdışı font yükleme desteklenir. HTTP barındırmada aynı dizin yapısı, alt dizin altında da korunmalıdır. Fontları yerelleştirmek siteye service worker/PWA veya çevrimdışı HTML önbelleği eklemez. Font güncellenirse resmi dosyaları/lisansları ve manifest özetlerini birlikte güncelle; `npm run test:fonts` ile ağ, karakter ve görsel kontrolleri tekrarla.
 
 ## Sembol haritası
 
@@ -37,7 +55,7 @@ Akış `requestAnimationFrame(loop) → upd(dt) → draw()`. `rs()` CSS boyutu v
 | Özel toplar | `BOOSTER_INFO`, `awardLevelBooster`, `grantStarterBoosters`, `showNextBoosterInfo`, `drawBoosterInfo`, `drawLessons`, `drawVolcanoPrompt` |
 | Menü/tema | `bangMenuLayout`, `bangPalette`, `drawBangMenu`, `bangPreviewPaths`, `bangLevelBackdrop`, `levelTheme`, `drawPause` |
 | Dil/ayarlar | `tr`, `LANG_EN`, `LANG_DYNAMIC`, `setGameLanguage`, `bangSettings`, `bangSettingsProgress`, `drawBangSettings` |
-| Kayıt | `S`, `sv2`, `saveProgress`, `resumeColor`, `lose` |
+| Kayıt | `readSaveData`, `readStoredValue`, `writeStoredValue`, `updateStorageNotice`, `S`, `sv2`, `saveProgress`, `resumeColor`, `lose` |
 
 `SPS` koridorları taşır; `use(i)` koridor değişkenlerini ortak çalışma alanına yükler, `save(i)` değişiklikleri geri yazar. `PX/PY`, `Ltot`, `BR`, `SP`, `CX/CY` yol koordinatları, uzunluk, top yarıçapı, aralık ve atom merkezidir. Çoklu koridor işlemlerinde use/save eşleşmesini koru.
 
@@ -61,7 +79,9 @@ Menü arka planı kayıtlı seviye geometrisini bağımsız üretir; gerçek tur
 
 Yeni kayıt yoksa `istop_s` ve `istop_dk` değerlerinden geçiş yapılabilir. Bu uyumluluğu koru; eski özellikleri aktif ürün sayma. S içinde tarihsel kullanılmayan alanlar bulunabilir.
 
-Kayıt patlatma, geçiş, kayıp, menüye dönüş, pagehide/visibilitychange akışlarında yapılır. Devam et, en yüksek açık seviyeyi kayıtlı skorla yeniden kurar; bütün seviyeler bitmişse 1'i sıfır skorla başlatır. localStorage hataları yakalanır; kayıt başarısızlığı kullanıcıya garantili bildirilmez. Kayıt origin/tarayıcıya bağlıdır; yerel dosya ve Pages aynı kayıt alanı varsayılmaz. Bulut kayıt, hesap veya sunucu senkronizasyonu uygulanmış olarak doğrulanmadı.
+Kayıt patlatma, geçiş, kayıp, menüye dönüş, pagehide/visibilitychange akışlarında yapılır. Devam et, en yüksek açık seviyeyi kayıtlı skorla yeniden kurar; bütün seviyeler bitmişse 1'i sıfır skorla başlatır. localStorage okuma/yazmaları `readStoredValue`/`writeStoredValue` üzerinden yapılır. Yazma hatasında TR/EN durum bildirimi ve Tekrar dene düğmesi görünür; son ilerleme ve bekleyen ayarlar yeniden yazılır. Okuma engelinde mevcut kaydın üzerine yazılmaz; yeniden açma önerilir. Depolama engeli sürdükçe kalıcılık garanti edilmez. Kayıt origin/tarayıcıya bağlıdır; yerel dosya ve Pages aynı kayıt alanı varsayılmaz. Bulut kayıt, hesap veya sunucu senkronizasyonu uygulanmış olarak doğrulanmadı.
+
+`readSaveData()` yalnız şemada tanımlı kendi alanlarını ve doğru türleri alır; kök/nested array, prototip anahtarları ve bilinmeyen alanlar canlı kayda taşınmaz. Geçerli eski alanlar korunur; normalize edilmiş kayıt başlangıç doğrulamaları sonrasında yazılır. Yeni kayıt alanları bu şemaya da eklenmelidir.
 
 `colorAccess` olmayan eski kayıtta geçerli `color.level` (1–100 tamsayı) erişim sınırı olarak bir kez alınır. `level=100` ve `completed=true` bütün seviyelerin tamamlandığını taşır. Eksik/bozuk erişim veya geçersiz eski seviye 1'e düşer. Eski formatın üzerine yazılmış geçmiş en yüksek seviyesi geri çıkarılamaz; yalnız kayıtta kalan seviye korunabilir. Alan mevcutsa son oynanan seviyeden tekrar türetilmez. `levelUp()` gerçek hedef kontrolünden sonra erişimi tek seviye artırır; `saveProgress()` erişimi değiştirmez. `canPlayLevel()` hem `levelsDown()` hem `newSpiral()` girişini korur. Yerel kayıt elle değiştirmeye karşı bir sunucu doğrulaması değildir.
 
@@ -81,6 +101,8 @@ Kökte `node DOSYA.cjs` ile ilgili testi çalıştır; önce hedefini ve varsay�
 
 | Test | Amaç / sınır |
 |---|---|
+| [verify-bang-security.cjs](../verify-bang-security.cjs) | Geçerli/eski ve kötü biçimli kayıtlar, prototip anahtarları, öğretici kalıcılığı, okuma engelinde üzerine yazmama, yazma hatası/yeniden deneme, TR/EN mobil/masaüstü hata bildirimi, video hata kurtarması ve harici istek yokluğu. `BROWSER_ENGINE=webkit` ile de çalışır; gerçek iOS testi değildir. |
+| [verify-bang-fonts.cjs](../verify-bang-fonts.cjs) | Dosya/lisans özetleri, HTTP alt dizin ve boş önbellekli çevrimdışı `file://` yükleme, sekiz yerel font dosyası ve sıfır harici istek; gerçek TR/EN glif fontları (Fredoka'nın yukarıdaki eksikleri hariç), 320/1280 px açık/koyu TR/EN ekran görüntüleri. DevTools glif sorgusu yalnız HTTP üzerinde; çevrimdışı glif rasterleri HTTP ile birebir karşılaştırılır. Görseller ayrıca incelenmelidir. |
 | [verify-bang-unlocks.cjs](../verify-bang-unlocks.cjs) | Yeni/eski/bozuk kayıt, kilitli kart ve doğrudan giriş, gerçek sürükleme ve üç tanıtım, tek seferlik hediyeler, tekrar/kayıp/yenileme, 100. seviye ve dar TR/EN açık/koyu kartlar. |
 | [verify-bang-language.cjs](../verify-bang-language.cjs) | Sözlük/menü eşliği, 100 seviye adı, aktif ekran çevirileri, dokunma/seri aç-kapat, görünmez hitbox, dil/tema/ses kaydı ve veri koruması; iki dilde 100 seviyenin aynı rastgele girdilerle eşliği; dar açık/koyu ekranlar. |
 | [verify-bang-ui.cjs](../verify-bang-ui.cjs) | 3 saniyelik video/atlama engeli/menü geçişi, yeni ayarlar üzerinden tema/ses, kayıt geçişi ve üç ekran boyutu; görseller geçici klasöre yazılır. |

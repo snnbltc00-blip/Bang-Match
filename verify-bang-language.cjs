@@ -23,8 +23,8 @@ const assert=require('assert/strict'),fs=require('fs'),path=require('path'),os=r
   // Actual touch input hits the language control and leaves settings open.
   const pos=await page.evaluate(()=>{const r=bangMenuLayout().language;return{x:r.x+22,y:r.y+22}});await page.touchscreen.tap(pos.x,pos.y);
   assert.deepEqual(await page.evaluate(()=>{rendered=[];draw();return{lang:gameLanguage,open:bangSettings.open,play:rendered.includes('Play'),switch:rendered.includes('TR'),doc:document.documentElement.lang}}),{lang:'en',open:true,play:true,switch:true,doc:'en'});
-  const settings=await page.evaluate(()=>{const snapshot=JSON.stringify({...S,snd:0});tapMenu('moon');tapMenu('sound');if(!bangSettings.open)throw Error('option closed settings');if(JSON.stringify({...S,snd:0})!==snapshot)throw Error('settings changed progress');sv2();return{sound:S.snd,dark:dk,save:JSON.stringify(S)}});
-  await page.reload();assert.deepEqual(await page.evaluate(()=>({lang:gameLanguage,sound:S.snd,dark:dk,save:JSON.stringify(S)})),{lang:'en',...settings});
+  const settings=await page.evaluate(()=>{const snapshot=JSON.stringify({...S,snd:0});tapMenu('moon');tapMenu('sound');if(!bangSettings.open)throw Error('option closed settings');if(JSON.stringify({...S,snd:0})!==snapshot)throw Error('settings changed progress');sv2();return{sound:S.snd,dark:dk,save:JSON.parse(JSON.stringify(S))}});
+  await page.reload();assert.deepEqual(await page.evaluate(()=>({lang:gameLanguage,sound:S.snd,dark:dk,save:JSON.parse(JSON.stringify(S))})),{lang:'en',...settings});
   const coverage=await page.evaluate(()=>{
    S.snd=0;S.progress.colorAccess={highest:100,completed:false};S.starterBoostersGranted=true;S.boosterSeen={volcano:true,ice:true,electric:true};S.learn={drag:true,rainbow:true,electric:true};
    const missing=LEVEL_NAMES.filter(name=>!Object.hasOwn(LANG_EN,name));if(missing.length)throw Error('level translations '+missing.join(','));

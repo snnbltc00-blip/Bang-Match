@@ -2,7 +2,26 @@
 
 2026-10-27 tarihinde başlatıldı. Kanıtlar: mevcut kaynak, bu oturumun testleri ve doğrulanan GitHub commit/deployment sonuçları. Dosya adlarından tarih/sürüm uydurulmadı; bu kayıt tüm geçmişi kapsamaz.
 
-## Yerel — henüz yayınlanmamış
+## Geliştirme notları
+
+### 2026-11-29 — GitHub teslim paketi
+
+- Yerel fontlar ve OFL lisansları, kayıt güvenliği/hata kurtarma ve dikey ekran davranışı aynı teslim paketine dahil edildi.
+- Teslim öncesi 12 test yeniden çalıştırıldı ve geçti; ek tarayıcı kontrolünde dokunmatik yatay yönde video/oyunun durması, dikeye dönünce devam etmesi ve masaüstünde ortalanma doğrulandı.
+- Gerçek iPhone/Xcode/TestFlight testleri henüz yapılmadı. GitHub Pages yayın sonucu push sonrasında ayrıca doğrulanır.
+
+### 2026-11-29 — yalnızca dikey oyun
+
+- Web sürümünde dokunmatik cihaz yatay tutulduğunda giriş videosu ve oyun durur. Ekranda cihazı dik tutma uyarısı görünür. Dikey konuma dönünce oyuncu kaldığı yerden devam eder.
+- Geniş masaüstü penceresinde oyun alanı dikey olarak ortalanır.
+- Mobil uygulama hazırlanırken ekran yönü uygulama düzeyinde dikeye kilitlenecek. Telefon yan çevrildiğinde oyun dikey kalacak ve kesintisiz devam edecek. Yön uyarısı gerekmiyor.
+
+### 2026-11-27 — kayıt güvenliği ve hata kurtarma
+
+- Kayıt yükleme izinli alan/tip şemasıyla sınırlandı; geçerli kayıtlar korunurken prototip anahtarları, bilinmeyen alanlar ve bozuk öğretici durumları elenir.
+- Okuma engelinde mevcut kaydın üzerine yazılmaz; yazma hatasında TR/EN bildirim ve tekrar deneme, okuma hatasında yeniden açma sunulur.
+- Video oynatma reddi/istisnası veya medya hatasında menü açılır; normal 3 saniyelik giriş ve dokunmayla atlama engeli korunur.
+- Güvenlik regresyon testi eklendi; font, seviye arka planı ve dil testlerindeki eski varsayımlar düzeltildi. Güncel doğrulama ve kalan mağaza işleri [DEPLOYMENT](DEPLOYMENT.md) içindedir.
 
 ### 2026-10-27 — özel top bilgilendirmesi
 

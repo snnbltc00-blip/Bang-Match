@@ -1,0 +1,108 @@
+{
+  "retrieved": "2026-11-09",
+  "license": "SIL Open Font License 1.1",
+  "faces": [
+    {
+      "family": "Caveat",
+      "weight": 500,
+      "subset": "latin-ext",
+      "file": "caveat-500-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjcB9eIupYT5Kmgq3s84t.woff2",
+      "sha256": "86a27171903c31de8dddb05e9192a434f0ee1a7b9855546e680a0e0758d5bdd4"
+    },
+    {
+      "family": "Caveat",
+      "weight": 500,
+      "subset": "latin",
+      "file": "caveat-500-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjcB9eIWpYT5Kmgq3sw.woff2",
+      "sha256": "4588c4b2b9f7e1ca093720d17c1d89daf47a57f53a17e22a53eca2e7e8f7f156"
+    },
+    {
+      "family": "Caveat Brush",
+      "weight": 400,
+      "subset": "latin-ext",
+      "file": "caveat-brush-400-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/caveatbrush/v12/EYq0maZfwr9S9-ETZc3fKXt8UrOS8XlNQqOw.woff2",
+      "sha256": "13c3172727bd2832ba5376f0fb1ca92ea56e34bd3234d397811c0aecb5210f9f"
+    },
+    {
+      "family": "Caveat Brush",
+      "weight": 400,
+      "subset": "latin",
+      "file": "caveat-brush-400-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/caveatbrush/v12/EYq0maZfwr9S9-ETZc3fKXt8XLOS8XlNQg.woff2",
+      "sha256": "3c6b6a7906b582061d6bf6ad3a4d86a73b25534dae27fdeb06d4a790d7625aaf"
+    },
+    {
+      "family": "Fredoka",
+      "weight": 600,
+      "subset": "latin-ext",
+      "file": "fredoka-600-700-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+      "sha256": "337681f6b85d3ea22d9dd48c593d32a3a2588755a76ad9e3a4c64d014db51db1"
+    },
+    {
+      "family": "Fredoka",
+      "weight": 600,
+      "subset": "latin",
+      "file": "fredoka-600-700-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+      "sha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070"
+    },
+    {
+      "family": "Fredoka",
+      "weight": 700,
+      "subset": "latin-ext",
+      "file": "fredoka-600-700-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+      "sha256": "337681f6b85d3ea22d9dd48c593d32a3a2588755a76ad9e3a4c64d014db51db1"
+    },
+    {
+      "family": "Fredoka",
+      "weight": 700,
+      "subset": "latin",
+      "file": "fredoka-600-700-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+      "sha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070"
+    },
+    {
+      "family": "Kaushan Script",
+      "weight": 400,
+      "subset": "latin-ext",
+      "file": "kaushan-script-400-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/kaushanscript/v19/vm8vdRfvXFLG3OLnsO15WYS5DG72wNJVMJ8br5Y.woff2",
+      "sha256": "73654d3fe0e2b8e394bc3b91fd33e558b53661615003af83888c82f730aacb9c"
+    },
+    {
+      "family": "Kaushan Script",
+      "weight": 400,
+      "subset": "latin",
+      "file": "kaushan-script-400-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/kaushanscript/v19/vm8vdRfvXFLG3OLnsO15WYS5DG74wNJVMJ8b.woff2",
+      "sha256": "1db40898e9699ebae04058704b061365c5a535951afa311eda1e328af4096d7f"
+    }
+  ],
+  "licenses": [
+    {
+      "file": "caveat-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/OFL.txt",
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "file": "caveat-brush-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveatbrush/OFL.txt",
+      "sha256": "21b54eb0d7513524798a00dfbaf99a02c003a0012a728cc5f0e02d24c50482fb"
+    },
+    {
+      "file": "fredoka-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/OFL.txt",
+      "sha256": "5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab"
+    },
+    {
+      "file": "kaushan-script-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaushanscript/OFL.txt",
+      "sha256": "3336bf5d4e7eedba48ecb831f37bf676e901c39f2e6a422cceadd9d2ffa55be8"
+    }
+  ]
+}

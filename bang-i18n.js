@@ -1,6 +1,10 @@
 /* Presentation dictionary: Turkish source strings are stable keys. Inline mirror in index.html. */
-let gameLanguage='tr';try{if(localStorage.getItem('bang_match_lang')==='en')gameLanguage='en'}catch(e){}
+let gameLanguage='tr';try{if(readStoredValue('bang_match_lang')==='en')gameLanguage='en'}catch(e){}
 const LANG_EN=Object.fromEntries(`
+Kayıt okunamadı. İlerlemeni korumak için yeniden aç.|Your save could not be read. Reopen to protect your progress.
+İlerleme ve ayarlar kaydedilemedi. Oyunu kapatmadan tekrar dene.|Progress and settings could not be saved. Retry before closing the game.
+Yeniden aç|Reopen
+Tekrar dene|Retry
 Oyuncu|Player
 REKOR|BEST
 Rekor|Best
@@ -235,5 +239,5 @@ const LANG_DYNAMIC=[
 ];
 const languageCache=new Map();
 function tr(value){const s=String(value);if(gameLanguage!=='en')return s;if(languageCache.has(s))return languageCache.get(s);let result=LANG_EN[s];if(result===undefined){result=s;for(const [pattern,format] of LANG_DYNAMIC){const m=s.match(pattern);if(m){result=format(m);break}}}if(languageCache.size>1024)languageCache.clear();languageCache.set(s,result);return result}
-function setGameLanguage(lang){gameLanguage=lang==='en'?'en':'tr';document.documentElement.lang=gameLanguage;try{localStorage.setItem('bang_match_lang',gameLanguage)}catch(e){}}
+function setGameLanguage(lang){gameLanguage=lang==='en'?'en':'tr';document.documentElement.lang=gameLanguage;try{writeStoredValue('bang_match_lang',gameLanguage)}catch(e){}updateStorageNotice()}
 document.documentElement.lang=gameLanguage;

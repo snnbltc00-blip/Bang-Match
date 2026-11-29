@@ -5,9 +5,11 @@
   "description": "Bang Match Oyun Projesi",
   "scripts": {
     "test": "node verify-bang-unlocks.cjs && node verify-bang-language.cjs && node verify-bang-ui.cjs && node verify-bang-reward-notice.cjs && node verify-bang-menu-focus.cjs",
+    "test:fonts": "node verify-bang-fonts.cjs",
     "test:backdrop": "node verify-bang-saved-backdrop.cjs",
     "test:layout": "node verify-bang-combo-placement.cjs",
-    "test:balance": "node verify-bang-late-flow.cjs --knots && node verify-bang-thirteen-groups.cjs && node verify-bang-selected-balance.cjs"
+    "test:balance": "node verify-bang-late-flow.cjs --knots && node verify-bang-thirteen-groups.cjs && node verify-bang-selected-balance.cjs",
+    "test:security": "node verify-bang-security.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
